@@ -1,59 +1,72 @@
-  html {
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-  }
+:root {
+    --header-height: 75px;
+}
 
-  html::-webkit-scrollbar {
-      display: none;
-  }
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    scroll-padding-top: var(--header-height);
+}
 
-  body {
-      margin: 0;
-      height: 100vh;
-  }
+html::-webkit-scrollbar {
+    display: none;
+}
 
-  header {
-      height: 75px;
-      background-color: #161717;
-      position: fixed;
-      width: 100%;
-      top: 0;
-      left: 0;
-      z-index: 1;
-  }
+body {
+    margin: 0;
+}
 
-  header nav {
-      height: 100%;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: clamp(0.5rem, 2vw, 2rem);
-      padding-inline: clamp(0.5rem, 3vw, 2rem);
-  }
 
-  header nav a {
-      text-decoration: none;
-      color: #fff;
-      font-family: "Helvetica", "Arial", sans-serif;
-      font-size: clamp(0.75rem, 1.5vw, 1rem);
-  }
+header {
+    height: var(--header-height);
+    background-color: #161717;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
 
-  .container-section {
-      height: 100%;
-  }
 
-  section {
-      height: 100%;
-      scroll-snap-align: start;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-  }
 
-  .section-title {
-      font-family: "Cooper", "Helvetica", "Arial", sans-serif;
-      font-size: clamp(1.5rem, 1rem + 4vw, 4rem);
-      font-weight: normal;
-      margin: 0;
-  }
+header nav {
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 2rem);
+    padding-inline: clamp(0.5rem, 3vw, 2rem);
+}
+
+header nav a {
+    text-decoration: none;
+    color: #fff;
+    font-family: "Helvetica", "Arial", sans-serif;
+    font-size: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+
+
+.container-section {
+    padding-top: var(--header-height);
+}
+
+
+
+section {
+    min-height: calc(100dvh - var(--header-height));
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.section-title {
+    font-family: "Cooper", "Helvetica", "Arial", sans-serif;
+    font-size: clamp(1.5rem, 1rem + 4vw, 4rem);
+    font-weight: normal;
+    margin: 0;
+}
